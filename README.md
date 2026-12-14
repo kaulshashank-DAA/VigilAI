@@ -2,7 +2,7 @@
 
 **Build a case file you can defend, page by page.**
 
-VigilAI is a Windows workspace for people preparing Indian legal matters with their advocates. Keep original documents, reconstruct the sequence of events and trace each claim to the page that supports or challenges it.
+VigilAI is a Windows workspace for people preparing Indian legal matters with their advocates. Track a judge's past judgments or a lawyer's documented conduct across cases you collect. Build an evidence-backed case for independent review, with every concern linked to the original record.
 
 > [!IMPORTANT]
 > **Legal disclaimer**
@@ -17,7 +17,13 @@ VigilAI is a Windows workspace for people preparing Indian legal matters with th
 - **The presiding judge.** If a signed order appears inconsistent with the hearing record, preserve both records and identify the precise difference. Keep a challenge to the decision separate from any evidence of conduct. An adverse ruling alone does not establish misconduct.
 - **Your own counsel.** Compare documented instructions, acknowledgements and filings. Include later changes to instructions and any explanation already provided.
 
-In **Workspace > People**, record the professional and role. Then open **Conduct review**, add a profile and link a sourced case. Check identity before relying on a name match. In a balanced review, quote the relevant rule, explain why it may apply and record contrary evidence. Mark concerns disputed or withdrawn when the record changes.
+## How to build a case from past judgments and conduct
+
+1. **Find earlier cases.** Add the judge or lawyer under **Workspace > People**. Create a profile in **Conduct review** and select **Search case leads**. VigilAI searches the local judgment library by name. Check each original to confirm identity and role, especially where people share a name.
+2. **Document the history.** Use **Add sourced case** for each relevant record. Save the court, case reference, exact page, quotation and recorded outcome. For a judge, distinguish decisions they authored from cases that merely mention them. For a lawyer, distinguish a submission they made from a court's finding about it.
+3. **Test the concern.** Compare the earlier records with your matter. Explain what makes the facts comparable, what differs and whether a later order or correction changes the picture. Use **Add balanced review** to quote the relevant rule, explain why it may apply and include evidence that challenges your interpretation.
+
+VigilAI tracks the records you add. A name match is a research lead. Repeated appearances or similar outcomes alone cannot establish misconduct.
 
 **Export review pack** brings together an evidence matrix, original annexures, available precedent assessments, an action plan and an unsigned complaint framework. The plan distinguishes advocate and judicial review channels. Confirm the competent recipient, procedure and deadlines with counsel. The library cannot establish a person's entire professional history.
 
