@@ -1,0 +1,35 @@
+<Window x:Class="VigilAI.Native.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid x:Name="Root" Loaded="Loaded" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid Padding="24,16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" Spacing="18"><TextBlock Text="VigilAI" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="Your case. Your records. Your preparation." VerticalAlignment="Center" Opacity="0.65"/></StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"><Button Content="Unlock" Click="Unlock"/><Button Content="Lock" Click="Lock"/></StackPanel>
+  </Grid>
+  <NavigationView x:Name="Nav" Grid.Row="1" IsSettingsVisible="False" PaneDisplayMode="LeftCompact" IsBackButtonVisible="Collapsed" SelectionChanged="Navigate">
+   <NavigationView.MenuItems>
+    <NavigationViewItem Content="Overview" Tag="Overview" Icon="Home"/>
+    <NavigationViewItem Content="Legal library" Tag="Library" Icon="Library"/>
+    <NavigationViewItem Content="Matters" Tag="Matters" Icon="Folder"/>
+    <NavigationViewItem Content="Precedents" Tag="Precedents" Icon="Bookmarks"/>
+    <NavigationViewItem Content="Updates and backup" Tag="Settings" Icon="Setting"/>
+   </NavigationView.MenuItems>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+    <ScrollViewer><StackPanel x:Name="Page" Margin="24" Spacing="14"/></ScrollViewer>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" Padding="16">
+     <Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <TextBlock Text="AI workspace" FontSize="20" FontWeight="SemiBold"/>
+      <ComboBox x:Name="AiMatter" Grid.Row="1" Header="Matter for this conversation" HorizontalAlignment="Stretch" SelectionChanged="AiMatterChanged" DisplayMemberPath="Title"/>
+      <StackPanel Grid.Row="2" Spacing="8"><TabView x:Name="Provider" IsAddTabButtonVisible="False" TabWidthMode="SizeToContent" SelectionChanged="ProviderChanged"><TabView.TabItems><TabViewItem Header="ChatGPT / Codex" Tag="codex_subscription" IsClosable="False"/><TabViewItem Header="Claude" Tag="claude_subscription" IsClosable="False"/><TabViewItem Header="Gemini" Tag="gemini_subscription" IsClosable="False"/></TabView.TabItems></TabView>
+       <StackPanel Orientation="Horizontal" Spacing="6"><Button Content="Browser sign-in" Click="SignInProvider"/><Button Content="Connection status" Click="ConnectionStatus"/></StackPanel>
+       <ComboBox x:Name="Sessions" Header="Matter conversation" DisplayMemberPath="Title" HorizontalAlignment="Stretch" SelectionChanged="SessionChanged"/></StackPanel>
+      <ScrollViewer Grid.Row="3"><StackPanel x:Name="Transcript" Spacing="12"/></ScrollViewer>
+      <StackPanel Grid.Row="4" Spacing="8"><TextBlock x:Name="CourtProgress" TextWrapping="Wrap" Visibility="Collapsed"/><Button x:Name="OpenCourtRecords" Content="Open imported records" Click="OpenCourtDocuments" Visibility="Collapsed"/><TextBox x:Name="Prompt" TextChanged="PromptChanged" Header="Ask about this matter" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="160" MinHeight="75"/><CheckBox x:Name="Consent" Content="Send relevant case excerpts to this provider"/><CheckBox x:Name="AllowDrafts" Content="Allow unsigned review drafts"/><StackPanel Orientation="Horizontal" Spacing="8"><Button x:Name="SendButton" Content="Send" Click="SendAi" IsEnabled="False"/><Button Content="Refresh" Click="RefreshAi"/></StackPanel><TextBlock Text="Use your provider account. Plan limits apply. Verify AI output." FontSize="12" TextWrapping="Wrap" Opacity="0.7"/></StackPanel>
+     </Grid>
+    </Border>
+   </Grid>
+  </NavigationView>
+  <InfoBar x:Name="Status" Grid.Row="2" IsOpen="True" IsClosable="True" Severity="Informational" Message="Starting your local workspace…"/>
+ </Grid>
+</Window>
